@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pundarika Cozy Apartments — Boutique serviced apartments 1 minute from Boudhanath Stupa, Kathmandu, Nepal. Book on Airbnb." />
+  <title>Pundarika Cozy Apartments · Boudha, Kathmandu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS Custom Properties ─── */
+    :root {
+      --mauve:       #A0395A;
+      --mauve-dark:  #7d2a45;
+      --mauve-light: #c4607f;
+      --gold:        #C9A96E;
+      --gold-light:  #e0c494;
+      --cream:       #a74a45;
+      --cream-dark:  #9e3130;
+      --charcoal:    #1C1C1C;
+      --charcoal-mid:#3a3a3a;
+      --muted:       #8a7f78;
+      --white:       #ffffff;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', system-ui, sans-serif;
+
+      --radius: 12px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 24px rgba(28,28,28,0.08);
+      --shadow-hover: 0 12px 40px rgba(160,57,90,0.16);
+
+      --nav-h: 70px;
+      --section-pad: clamp(64px, 8vw, 120px);
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ─── Typography ─── */
+    .serif { font-family: var(--serif); }
+
+    h1, h2, h3, h4 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    /* ─── Utility ─── */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 60px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--mauve);
+      color: var(--white);
+      border-color: var(--mauve);
+    }
+
+    .btn-primary:hover {
+      background: var(--mauve-dark);
+      border-color: var(--mauve-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(160,57,90,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--mauve);
+      border-color: var(--mauve);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--mauve);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 auto 48px;
+      width: fit-content;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    /* ─── Scroll Animation ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ════════════════════════════════
+       NAV
+    ════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+      background: transparent;
+    }
+
+    #navbar.scrolled {
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(28,28,28,0.08);
+    }
+
+    .nav-inner {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--white);
+      transition: color 0.4s;
+    }
+
+    #navbar.scrolled .nav-logo {
+      color: var(--charcoal);
+    }
+
+    .nav-logo svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    #navbar.scrolled .nav-links a {
+      color: var(--charcoal-mid);
+    }
+
+    #navbar.scrolled .nav-links a:hover {
+      color: var(--mauve);
+    }
+
+    .nav-cta {
+      background: var(--mauve);
+      color: var(--white) !important;
+      padding: 8px 18px;
+      border-radius: 4px;
+      letter-spacing: 0.06em !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--mauve-dark) !important;
+      color: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    #navbar.scrolled .nav-cta {
+      color: var(--white) !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: background 0.4s;
+    }
+
+    #navbar.scrolled .nav-hamburger span {
+      background: var(--charcoal);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        background: rgba(250,247,242,0.97);
+        backdrop-filter: blur(12px);
+        padding: 16px 24px 24px;
+        box-shadow: 0 8px 24px rgba(28,28,28,0.1);
+      }
+
+      .nav-links.open a {
+        color: var(--charcoal-mid) !important;
+        padding: 12px 0;
+        width: 100%;
+        border-bottom: 1px solid var(--cream-dark);
+        font-size: 0.85rem;
+      }
+
+      .nav-links.open .nav-cta {
+        margin-top: 12px;
+        color: var(--white) !important;
+      }
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      right: 0;
+      bottom: -20%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(18, 6, 14, 0.78) 0%,
+          rgba(35, 12, 24, 0.55) 35%,
+          rgba(28, 10, 20, 0.62) 65%,
+          rgba(18, 6, 14, 0.82) 100%),
+        linear-gradient(to right,
+          rgba(160, 57, 90, 0.25) 0%,
+          transparent 50%,
+          rgba(201, 169, 110, 0.12) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 0 24px;
+    }
+
+    .hero-lotus {
+      width: 220px;
+      margin: 0 auto 20px;
+      opacity: 0.9;
+      animation: floatLotus 5s ease-in-out infinite;
+    }
+
+    @keyframes floatLotus {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,0.8);
+      font-weight: 300;
+      margin-bottom: 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.06;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: scaleY(1); opacity: 0.5; }
+      50% { transform: scaleY(0.6); opacity: 1; }
+    }
+
+    /* ════════════════════════════════
+       ABOUT
+    ════════════════════════════════ */
+    #about {
+      padding: var(--section-pad) 0;
+      background: var(--cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+
+    .about-text .section-label { text-align: left; }
+
+    .about-headline {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+
+    .about-headline em {
+      color: var(--mauve);
+      font-style: italic;
+    }
+
+    .about-body {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--charcoal-mid);
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .about-sanskrit {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--mauve);
+      background: rgba(160,57,90,0.06);
+      padding: 10px 18px;
+      border-left: 3px solid var(--mauve);
+      margin: 16px 0 24px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      border-top: 3px solid var(--gold);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-value {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      color: var(--mauve);
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ════════════════════════════════
+       AMENITIES
+    ════════════════════════════════ */
+    #amenities {
+      padding: var(--section-pad) 0;
+      background: var(--cream-dark);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-headline {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .amenity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .amenity-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .amenity-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--mauve), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .amenity-card:hover::before { transform: scaleX(1); }
+
+    .amenity-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .amenity-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(160,57,90,0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .amenity-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--mauve);
+    }
+
+    .amenity-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .amenity-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ════════════════════════════════
+       LOCATION
+    ════════════════════════════════ */
+    #location {
+      padding: var(--section-pad) 0;
+      background: var(--cream);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .location-map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #e8d5c0 0%, #d4c4b0 40%, #c4b4a0 100%);
+    }
+
+    .map-placeholder-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .map-pin {
+      width: 48px;
+      height: 48px;
+      background: var(--mauve);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 4px 12px rgba(160,57,90,0.4);
+      animation: pinPulse 2s ease-in-out infinite;
+    }
+
+    .map-pin::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      background: var(--white);
+      border-radius: 50%;
+    }
+
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 4px 12px rgba(160,57,90,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(160,57,90,0.7); }
+    }
+
+    .map-label {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      font-style: italic;
+    }
+
+    .map-label span {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      display: block;
+      font-style: normal;
+      margin-top: 4px;
+    }
+
+    .map-embed-link {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: var(--white);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--mauve);
+      letter-spacing: 0.05em;
+      box-shadow: var(--shadow-card);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .map-embed-link:hover {
+      background: var(--mauve);
+      color: var(--white);
+    }
+
+    .location-info { padding-top: 8px; }
+
+    .location-info .section-label { text-align: left; }
+
+    .location-headline {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .location-body {
+      font-size: 1rem;
+      color: var(--charcoal-mid);
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 32px;
+    }
+
+    .nearby-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nearby-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--cream-dark);
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+    }
+
+    .nearby-item:hover { background: var(--cream); }
+
+    .nearby-distance {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      background: var(--mauve);
+      padding: 3px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nearby-name {
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      font-weight: 400;
+    }
+
+    .nearby-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .location-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ════════════════════════════════
+       REVIEWS
+    ════════════════════════════════ */
+    #reviews {
+      padding: var(--section-pad) 0;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #reviews::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+    }
+
+    #reviews .section-label { color: var(--gold); }
+    #reviews .section-headline { color: var(--white); }
+    #reviews .section-sub { color: rgba(255,255,255,0.55); }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,169,110,0.3);
+      padding: 10px 20px;
+      border-radius: 40px;
+      margin-bottom: 48px;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .rating-badge .stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .rating-badge .score {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,169,110,0.3);
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .review-text {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .author-origin {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .reviews-footer {
+      text-align: center;
+    }
+
+    .tripadvisor-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 10px 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .tripadvisor-link:hover {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    /* ════════════════════════════════
+       GALLERY
+    ════════════════════════════════ */
+    #gallery {
+      padding: var(--section-pad) 0;
+      background: var(--cream-dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .gallery-placeholder span {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .gp1 { background: linear-gradient(135deg, #c4607f 0%, #A0395A 100%); }
+    .gp2 { background: linear-gradient(135deg, #d4a06e 0%, #C9A96E 100%); }
+    .gp3 { background: linear-gradient(135deg, #A0395A 0%, #7d2a45 100%); }
+    .gp4 { background: linear-gradient(135deg, #C9A96E 0%, #a88050 100%); }
+    .gp5 { background: linear-gradient(135deg, #7d2a45 0%, #4a1f30 100%); }
+    .gp6 { background: linear-gradient(160deg, #4a1f30 0%, #A0395A 40%, #C9A96E 100%); }
+
+    .gp1 span, .gp3 span, .gp5 span, .gp6 span { color: rgba(255,255,255,0.7); }
+    .gp2 span, .gp4 span { color: rgba(255,255,255,0.8); }
+
+    .gallery-cta {
+      text-align: center;
+    }
+
+    .gallery-cta p {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ════════════════════════════════
+       BOOK CTA
+    ════════════════════════════════ */
+    #book {
+      padding: var(--section-pad) 0;
+      background: var(--mauve);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    #book::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    }
+
+    #book::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+    }
+
+    .book-lotus {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 24px;
+      opacity: 0.5;
+    }
+
+    .book-headline {
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .book-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      max-width: 400px;
+      margin: 0 auto 40px;
+    }
+
+    .book-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .book-ctas .btn-primary {
+      background: var(--white);
+      color: var(--mauve);
+      border-color: var(--white);
+    }
+
+    .book-ctas .btn-primary:hover {
+      background: var(--cream);
+      border-color: var(--cream);
+    }
+
+    .book-contact {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .qr-section {
+      position: relative;
+      z-index: 1;
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .qr-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .qr-cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .qr-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: var(--radius);
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 140px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .qr-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+    }
+
+    .qr-card img {
+      width: 108px;
+      height: 108px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .qr-card span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--charcoal-mid);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .contact-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: rgba(255,255,255,0.6);
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    footer {
+      background: var(--charcoal);
+      padding: 48px 0 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+
+    .footer-logo svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.12em;
+    }
+
+    .footer-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .footer-divider::before,
+    .footer-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── Text overrides for maroon section backgrounds ─── */
+    .about-headline,
+    .location-headline,
+    .section-headline {
+      color: var(--white);
+    }
+
+    .about-body,
+    .location-body {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .section-sub,
+    .gallery-cta p {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .about-sanskrit {
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.1);
+      border-left-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .nearby-item {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nearby-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .nearby-name {
+      color: var(--white);
+    }
+
+    .btn-outline-dark {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-outline-dark:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════ NAV ════════════════════════ -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo" aria-label="Pundarika Home">
+          <img src="officiallogo.jpeg" alt="Pundarika Cozy Apartments logo" style="width:36px;height:36px;object-fit:contain;border-radius:4px;" />
+          Pundarika
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#book" class="nav-cta">Book Now</a></li>
+        </ul>
+
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════ HERO ════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="hero-bg-photo" src="boudha1.jpeg" alt="" fetchpriority="high" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <!-- Watermark lotus -->
+    <svg class="hero-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M100 190 C100 190 40 155 40 100 C40 65 65 40 100 40 C135 40 160 65 160 100 C160 155 100 190 100 190Z" fill="#FAF7F2"/>
+      <path d="M100 190 C100 190 25 140 20 85 C15 50 50 25 75 50 C60 80 65 130 100 190Z" fill="#FAF7F2"/>
+      <path d="M100 190 C100 190 175 140 180 85 C185 50 150 25 125 50 C140 80 135 130 100 190Z" fill="#FAF7F2"/>
+    </svg>
+
+    <div class="hero-content">
+      <!-- Pundarika logo mark (lotus + wordmark, background removed) -->
+      <div class="hero-lotus" aria-hidden="true">
+        <img src="logo-mark.png" alt="" style="width:100%;height:auto;display:block;" />
+      </div>
+
+      <p class="hero-eyebrow reveal">Boudha, Kathmandu, Nepal</p>
+      <h1 class="hero-headline reveal reveal-delay-1">
+        Wake Up to<br><em>the Stupa</em>
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        Boutique serviced apartments — a 1-minute walk from the sacred Boudhanath Stupa
+      </p>
+      <div class="hero-ctas reveal reveal-delay-3">
+        <a href="https://www.airbnb.com/rooms/592445631281824494" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 4.5c1.381 0 2.5 1.119 2.5 2.5S13.381 9.5 12 9.5 9.5 8.381 9.5 7s1.119-2.5 2.5-2.5zM7.5 19.5c0-2.485 2.015-4.5 4.5-4.5s4.5 2.015 4.5 4.5H7.5z"/></svg>
+          Book on Airbnb
+        </a>
+        <a href="https://www.instagram.com/pundarika_cozy_apartments/" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          View on Instagram
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ ABOUT ════════════════════════ -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-label">Our Story</p>
+          <h2 id="about-heading" class="about-headline">
+            Where Calm Meets<br><em>Culture</em>
+          </h2>
+          <blockquote class="about-sanskrit">
+            पुण्डरीक (Pundarika) — Sanskrit for "white lotus"
+          </blockquote>
+          <p class="about-body">
+            The white lotus rises immaculate from still water — a symbol of purity, spiritual awakening, and serene beauty. Our apartments are named in that spirit: a place to arrive, to exhale, to be.
+          </p>
+          <p class="about-body">
+            Set in the heart of the Boudha neighborhood, Pundarika Cozy Apartments offer the rare luxury of waking to the sound of monks chanting and butter lamps being lit — with all the comforts a modern traveler deserves. Whether you're here for a weekend retreat or an extended stay, this is your sanctuary in Kathmandu.
+          </p>
+          <p class="about-body">
+            Favored by solo travelers seeking stillness, couples drawn by the culture, and remote workers who've discovered that creativity flows better by the stupa.
+          </p>
+        </div>
+
+        <div class="stats-grid reveal reveal-delay-2">
+          <div class="stat-card">
+            <div class="stat-value">4.9★</div>
+            <div class="stat-label">Airbnb Rating</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">1 min</div>
+            <div class="stat-label">Walk to Stupa</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Free</div>
+            <div class="stat-label">Parking</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Fast</div>
+            <div class="stat-label">Dedicated Internet Line on demand </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ AMENITIES ════════════════════════ -->
+  <section id="amenities" aria-labelledby="amenities-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">What We Offer</p>
+        <h2 id="amenities-heading" class="section-headline">Every Comfort, Thoughtfully Placed</h2>
+        <p class="section-sub">Studio and one-bedroom apartments designed for long stays and deep rest</p>
+      </div>
+
+      <div class="amenity-grid">
+
+        <div class="amenity-card reveal">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11"/><path d="M3 14h18"/><path d="M7 14v6"/><path d="M17 14v6"/><rect x="9" y="9" width="6" height="5" rx="1"/></svg>
+          </div>
+          <h3 class="amenity-name">Studio & 1BR Apartments</h3>
+          <p class="amenity-desc">Thoughtfully laid-out spaces that feel like home, not a hotel room</p>
+        </div>
+
+        <div class="amenity-card reveal reveal-delay-1">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1m0 16v1M3 12H2m20 0h-1M5.636 5.636l-.707-.707m14.142 14.142-.707-.707M5.636 18.364l-.707.707M18.364 5.636l.707-.707"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <h3 class="amenity-name">Balcony with Sunrise Views</h3>
+          <p class="amenity-desc">Start your mornings with golden light and the distant silhouette of Boudhanath</p>
+        </div>
+
+        <div class="amenity-card reveal reveal-delay-2">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l-3-3-3 3m6-9H9m-2 0a4 4 0 0 0-4 4v9h18V9a4 4 0 0 0-4-4z"/><path d="M10 17v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1"/></svg>
+          </div>
+          <h3 class="amenity-name">Full Kitchen Access</h3>
+          <p class="amenity-desc">Cook your own daal bhat, brew Himalayan tea — the kitchen is fully yours</p>
+        </div>
+
+        <div class="amenity-card reveal reveal-delay-3">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M5 7h1m3 0h6"/></svg>
+          </div>
+          <h3 class="amenity-name">Workspace & High-Speed Wi-Fi</h3>
+          <p class="amenity-desc">Dedicated desk, reliable broadband — built for remote workers and creators</p>
+        </div>
+
+        <div class="amenity-card reveal">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M12 12v3m-2-1.5h4"/></svg>
+          </div>
+          <h3 class="amenity-name">Modern Smart TV</h3>
+          <p class="amenity-desc">Streaming-ready entertainment for winding down after a day of exploring</p>
+        </div>
+
+        <div class="amenity-card reveal reveal-delay-1">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zM11 11V7m2 4V7"/><circle cx="12" cy="13" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3 class="amenity-name">Self Check-In</h3>
+          <p class="amenity-desc">Arrive on your own schedule — seamless, contactless key access</p>
+        </div>
+
+        <div class="amenity-card reveal reveal-delay-2">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="9" width="22" height="10" rx="2"/><path d="M8 9V5a4 4 0 0 1 8 0v4"/><circle cx="12" cy="14" r="2" fill="none" stroke-width="1.5"/></svg>
+          </div>
+          <h3 class="amenity-name">Parking for 2 wheelers only</h3>
+          <p class="amenity-desc">Secure private parking included — rare in this part of Kathmandu</p>
+        </div>
+
+        <div class="amenity-card reveal reveal-delay-3">
+          <div class="amenity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3 class="amenity-name">Walking Distance to Cafés</h3>
+          <p class="amenity-desc">Specialty coffee, momos, and rooftop restaurants — all within a 5-minute stroll</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ LOCATION ════════════════════════ -->
+  <section id="location" aria-labelledby="location-heading">
+    <div class="container">
+      <div class="location-grid">
+        <div class="location-map reveal" role="img" aria-label="Map showing Boudhanath Stupa location">
+          <div class="map-placeholder-inner">
+            <div class="map-pin" aria-hidden="true"></div>
+            <div class="map-label">
+              Boudhanath Stupa
+              <span>Kathmandu, Nepal</span>
+            </div>
+          </div>
+          <a
+            href="https://maps.google.com/?q=Boudhanath+Stupa,+Kathmandu,+Nepal"
+            target="_blank"
+            rel="noopener"
+            class="map-embed-link"
+            aria-label="Open in Google Maps"
+          >
+            Open in Maps →
+          </a>
+        </div>
+
+        <div class="location-info">
+          <div class="reveal">
+            <p class="section-label">The Neighborhood</p>
+            <h2 id="location-heading" class="location-headline">Steps from<br>the Sacred</h2>
+          </div>
+          <p class="location-body reveal reveal-delay-1">
+            Boudha is unlike anywhere else in the world. One of the largest Buddhist stupas on earth rises at its center — a place where Tibetan monks in saffron robes, pilgrims spinning prayer wheels, and travelers who've come from across the globe all share the same kora path. The neighborhood has grown around this energy: quiet lanes full of thangka painters, steaming noodle shops, and rooftop cafés with views that stop time.
+          </p>
+
+          <ul class="nearby-list reveal reveal-delay-2" aria-label="Nearby landmarks">
+            <li class="nearby-item">
+              <span class="nearby-distance">1 min</span>
+              <span class="nearby-dot" aria-hidden="true"></span>
+              <span class="nearby-name">Boudhanath Stupa</span>
+            </li>
+            <li class="nearby-item">
+              <span class="nearby-distance">20 min</span>
+              <span class="nearby-dot" aria-hidden="true"></span>
+              <span class="nearby-name">Tribhuvan International Airport</span>
+            </li>
+            <li class="nearby-item">
+              <span class="nearby-distance">10 min</span>
+              <span class="nearby-dot" aria-hidden="true"></span>
+              <span class="nearby-name">Kopan Monastery</span>
+            </li>
+            <li class="nearby-item">
+              <span class="nearby-distance">15 min</span>
+              <span class="nearby-dot" aria-hidden="true"></span>
+              <span class="nearby-name">Pashupatinath Temple</span>
+            </li>
+            <li class="nearby-item">
+              <span class="nearby-distance">20 min</span>
+              <span class="nearby-dot" aria-hidden="true"></span>
+              <span class="nearby-name">Thamel (Kathmandu's Cultural Hub)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ REVIEWS ════════════════════════ -->
+  <section id="reviews" aria-labelledby="reviews-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Guest Stories</p>
+        <h2 id="reviews-heading" class="section-headline">Loved by Travelers</h2>
+        <p class="section-sub">From solo wanderers to working couples — here's what guests say</p>
+      </div>
+
+      <div style="text-align:center;" class="reveal">
+        <div class="rating-badge" aria-label="4.9 out of 5 stars on Airbnb">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="score">4.9 / 5</span>
+          <span>on Airbnb · Loved by solo travelers, couples & remote workers</span>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+
+        <article class="review-card reveal">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">
+            "I've stayed in a lot of guesthouses around Boudha, but Pundarika was something else entirely. Waking up to the sound of the morning prayers, with a cup of tea on that balcony — it's the kind of thing you come to Nepal for. Incredibly clean, incredibly warm."
+          </p>
+          <div class="review-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #A0395A, #c4607f);" aria-hidden="true">S</div>
+            <div>
+              <div class="author-name">Sophie M.</div>
+              <div class="author-origin">Solo traveler · London, UK</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card reveal reveal-delay-1">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">
+            "My partner and I spent two weeks here working remotely, and it was perfect. The Wi-Fi was genuinely fast, the kitchen meant we could cook, and the stupa is literally around the corner. We've already booked our return trip."
+          </p>
+          <div class="review-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #C9A96E, #a88050);" aria-hidden="true">R</div>
+            <div>
+              <div class="author-name">Rajan & Priya K.</div>
+              <div class="author-origin">Couple · Bangalore, India</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card reveal reveal-delay-2">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">
+            "As a photographer, I've been chasing golden-hour shots of Boudhanath for years. Staying here was a revelation — one minute to the stupa meant I caught light I've never captured before. The host was thoughtful and the apartment immaculate."
+          </p>
+          <div class="review-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #4a1f30, #7d2a45);" aria-hidden="true">T</div>
+            <div>
+              <div class="author-name">Thomas A.</div>
+              <div class="author-origin">Travel photographer · Berlin, Germany</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="reviews-footer reveal">
+        <a
+          href="https://www.tripadvisor.com/Hotel_Review-g293890-d27125267-Reviews-Pundarika_Cozy_Apartments-Kathmandu_Kathmandu_Valley_Bagmati_Zone_Central_Region.html"
+          target="_blank"
+          rel="noopener"
+          class="tripadvisor-link"
+          aria-label="Read more reviews on TripAdvisor"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+          Read more reviews on TripAdvisor
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ GALLERY ════════════════════════ -->
+  <section id="gallery" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">The Space</p>
+        <h2 id="gallery-heading" class="section-headline">See Pundarika</h2>
+        <p class="section-sub">A glimpse inside — follow us on Instagram for more</p>
+      </div>
+
+      <div class="gallery-grid reveal" role="list" aria-label="Photo gallery placeholders">
+
+        <div class="gallery-item" role="listitem">
+          <img src="livingroom.jpeg" alt="Living room at Pundarika Cozy Apartments" loading="lazy" />
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <img src="bedroom.jpeg" alt="Bedroom at Pundarika Cozy Apartments" loading="lazy" />
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <img src="bathroom.jpeg" alt="Bathroom at Pundarika Cozy Apartments" loading="lazy" />
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <img src="kitchen.jpeg" alt="Kitchen at Pundarika Cozy Apartments" loading="lazy" />
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <img src="couchspace.jpeg" alt="Cozy couch space at Pundarika Cozy Apartments" loading="lazy" />
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <img src="studiospace.jpeg" alt="Studio room at Pundarika Cozy Apartments" loading="lazy" />
+        </div>
+
+      </div>
+
+      <div class="gallery-cta reveal">
+        <p>More photos coming soon — follow along on Instagram for the full visual story</p>
+        <a
+          href="https://www.instagram.com/pundarika_cozy_apartments/"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline-dark"
+          aria-label="Follow Pundarika on Instagram"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @pundarika_cozy_apartments
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ BOOK CTA ════════════════════════ -->
+  <section id="book" aria-labelledby="book-heading">
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="book-lotus" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 52 C30 52 14 42 14 28 C14 18 22 12 30 12 C38 12 46 18 46 28 C46 42 30 52 30 52Z" fill="rgba(255,255,255,0.4)"/>
+          <path d="M30 52 C30 52 10 38 8 24 C6 14 16 8 24 14 C20 22 22 36 30 52Z" fill="rgba(255,255,255,0.3)"/>
+          <path d="M30 52 C30 52 50 38 52 24 C54 14 44 8 36 14 C40 22 38 36 30 52Z" fill="rgba(255,255,255,0.3)"/>
+          <ellipse cx="30" cy="30" rx="5" ry="5" fill="rgba(255,255,255,0.5)"/>
+        </svg>
+      </div>
+
+      <h2 id="book-heading" class="book-headline reveal">Ready to Experience Boudha?</h2>
+      <p class="book-sub reveal reveal-delay-1">Your sanctuary at the stupa is waiting. Choose your dates and arrive.</p>
+
+      <div class="book-ctas reveal reveal-delay-2">
+        <a
+          href="https://www.airbnb.com/rooms/592445631281824494"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          aria-label="Book on Airbnb"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 4.5c1.381 0 2.5 1.119 2.5 2.5S13.381 9.5 12 9.5 9.5 8.381 9.5 7s1.119-2.5 2.5-2.5zM7.5 19.5c0-2.485 2.015-4.5 4.5-4.5s4.5 2.015 4.5 4.5H7.5z"/></svg>
+          Book on Airbnb
+        </a>
+        <a
+          href="https://www.instagram.com/pundarika_cozy_apartments/"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline"
+          style="border-color:rgba(255,255,255,0.5); color:#fff;"
+          aria-label="Message on Instagram"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Message Us on Instagram
+        </a>
+      </div>
+
+      <div class="book-contact reveal reveal-delay-3">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          Boudha, Kathmandu, Nepal
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          pundarikaapartments@gmail.com
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          Near Boudhanath Stupa
+        </div>
+      </div>
+
+      <div class="qr-section reveal reveal-delay-3">
+        <p class="qr-label">Or scan to connect</p>
+        <div class="qr-cards">
+          <div class="qr-card">
+            <img src="whatsapp.PNG" alt="WhatsApp QR code" />
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.535 5.857L.057 23.882l6.187-1.453A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.522-5.18-1.43l-.371-.22-3.674.863.927-3.565-.242-.379A9.946 9.946 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              WhatsApp
+            </span>
+          </div>
+          <div class="qr-card">
+            <img src="wechat.jpeg" alt="WeChat QR code" />
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-3.99-6.348-7.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm4.912 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm4.505 2.945c-3.032 0-5.49 2.164-5.49 4.834 0 2.669 2.458 4.834 5.49 4.834.604 0 1.192-.08 1.744-.226a.536.536 0 0 1 .44.06l1.187.694a.2.2 0 0 0 .104.033.182.182 0 0 0 .18-.184c0-.045-.018-.09-.03-.132l-.244-.922a.365.365 0 0 1 .132-.413C18.255 16.7 19.693 15.137 19.693 13.77c0-2.67-2.458-4.834-5.491-4.834zm-2.303 2.853c.398 0 .72.33.72.735a.727.727 0 0 1-.72.734.727.727 0 0 1-.72-.734c0-.405.322-.735.72-.735zm4.606 0c.398 0 .72.33.72.735a.727.727 0 0 1-.72.734.727.727 0 0 1-.72-.734c0-.405.322-.735.72-.735z"/></svg>
+              WeChat
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════ FOOTER ════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-logo">
+          <img src="officiallogo.jpeg" alt="Pundarika Cozy Apartments logo" style="width:40px;height:40px;object-fit:contain;border-radius:4px;" />
+          Pundarika Cozy Apartments
+        </div>
+
+        <p class="footer-tagline">Boudha, Kathmandu, Nepal · पुण्डरीक</p>
+
+        <div class="footer-divider" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 60 60" fill="none">
+            <path d="M30 52 C30 52 14 42 14 28 C14 18 22 12 30 12 C38 12 46 18 46 28 C46 42 30 52 30 52Z" fill="#C9A96E" opacity="0.5"/>
+            <path d="M30 52 C30 52 10 38 8 24 C6 14 16 8 24 14 C20 22 22 36 30 52Z" fill="#A0395A" opacity="0.6"/>
+            <path d="M30 52 C30 52 50 38 52 24 C54 14 44 8 36 14 C40 22 38 36 30 52Z" fill="#A0395A" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <ul class="footer-links" aria-label="External links">
+          <li>
+            <a href="https://www.airbnb.com/rooms/592445631281824494" target="_blank" rel="noopener">
+              Airbnb
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/pundarika_cozy_apartments/" target="_blank" rel="noopener">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g293890-d27125267-Reviews-Pundarika_Cozy_Apartments-Kathmandu_Kathmandu_Valley_Bagmati_Zone_Central_Region.html" target="_blank" rel="noopener">
+              TripAdvisor
+            </a>
+          </li>
+        </ul>
+
+        <p class="footer-copy">© 2025 Pundarika Cozy Apartments. All rights reserved.</p>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════ JS ════════════════════════ -->
+  <script>
+    // ── Navbar scroll behavior ──
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ── Mobile hamburger ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── Intersection Observer for reveal animations ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Trigger hero reveals immediately ──
+    document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 150);
+    });
+
+    // ── Smooth anchor scroll (fallback for older browsers) ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── Parallax-lite on hero bg ──
+    const heroBg = document.querySelector('.hero-bg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroBg.style.transform = `translateY(${y * 0.3}px)`;
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
